@@ -8,7 +8,8 @@ Script em Python que analisa logs de autenticação (auth.log) e alerta quando u
 - argparse
 - Expressões regulares (re)
 
+<img src="printterminal.png" alt="Description" width="600"/>
+
 ## Como usar
 ```bash
 python3 monitor_log.py -f caminho/para/auth.log -l 5
-

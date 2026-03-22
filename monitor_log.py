@@ -8,14 +8,14 @@ def monitorar(log_file, limite=3):
     with open(log_file, 'r') as f:
         for linha in f:
             if "Failed password" in linha:
-                # Extrair IP
+                # extrair IP
                 match = re.search(r'from (\d+\.\d+\.\d+\.\d+)', linha)
                 if match:
                     ip = match.group(1)
                     tentativas_falhas[ip] = tentativas_falhas.get(ip, 0) + 1
                     if tentativas_falhas[ip] >= limite:
                         print(f"ALERTA: IP {ip} excedeu {limite} tentativas de login falhas!")
-                        # Aqui você poderia enviar e-mail, logar, etc.
+                        # aqui você poderia enviar e-mail, logar, etc.
     return tentativas_falhas
 
 if __name__ == "__main__":
